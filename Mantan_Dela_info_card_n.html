@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'DM Sans', 'Segoe UI', Arial, sans-serif; background: #e8e8e8; padding: 40px 20px; }
+  .card-container { display: flex; flex-direction: column; align-items: center; gap: 0; }
+
+  .card {
+    width: 700px;
+    height: 400px;
+    min-height: 400px;
+    max-height: 400px;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+    page-break-after: always;
+    margin-bottom: 60px;
+  }
+
+  /* ===== FRONT ===== */
+  .card-front {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    display: flex;
+    padding: 44px 44px 44px 44px;
+    color: white;
+    box-sizing: border-box;
+    height: 400px;
+  }
+  .card-front::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(229,160,13,0.07);
+  }
+  .card-front::after {
+    content: '';
+    position: absolute;
+    bottom: -90px; left: -90px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(229,160,13,0.04);
+  }
+  .front-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    z-index: 1;
+  }
+  .front-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    padding-left: 32px;
+  }
+  .gold-bar { width: 32px; height: 3px; background: #e5a00d; border-radius: 2px; margin-bottom: 18px; }
+  .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+    line-height: 1.15;
+  }
+  .title-line {
+    font-size: 11px;
+    color: #e5a00d;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    margin-bottom: 3px;
+  }
+  .subtitle { font-size: 12px; color: rgba(160,180,200,0.8); font-weight: 300; }
+  .contact-info { font-size: 12px; color: rgba(200,214,229,0.85); }
+  .contact-row {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 9px;
+  }
+  .contact-row .ico { color: #e5a00d; font-size: 13px; width: 14px; text-align: center; }
+
+  .qr-wrapper {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .qr-frame {
+    width: 120px; height: 120px;
+    background: white;
+    border-radius: 10px;
+    padding: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .qr-caption {
+    font-size: 9px; color: rgba(229,160,13,0.7);
+    letter-spacing: 1.2px; text-transform: uppercase;
+    text-align: center; font-weight: 500;
+  }
+
+  .accent-bar {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 5px;
+    background: linear-gradient(90deg, #e5a00d, #f5b92a, #e5a00d);
+  }
+
+  /* ===== BACK ===== */
+  .card-back {
+    background: #ffffff;
+    display: flex;
+    position: relative;
+    box-sizing: border-box;
+    height: 400px;
+  }
+  .card-back::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 5px;
+    background: linear-gradient(90deg, #e5a00d, #f5b92a, #e5a00d);
+  }
+
+  /* gold corners */
+  .corner {
+    position: absolute;
+    width: 36px; height: 36px;
+    border-color: #e5a00d; border-style: solid;
+  }
+  .corner-tl { top: 18px; left: 18px; border-width: 2px 0 0 2px; }
+  .corner-tr { top: 18px; right: 18px; border-width: 2px 2px 0 0; }
+  .corner-bl { bottom: 18px; left: 18px; border-width: 0 0 2px 2px; }
+  .corner-br { bottom: 18px; right: 18px; border-width: 0 2px 2px 0; }
+
+  /* back — full width text content */
+  .back-left {
+    flex: 1;
+    padding: 28px 72px 24px 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 0;
+  }
+
+  .back-seeking {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: #888; margin-bottom: 4px;
+  }
+  .back-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 700;
+    color: #1a1a2e; margin-bottom: 10px;
+    line-height: 1.1;
+  }
+
+  .traits-row {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px;
+    justify-content: center;
+  }
+  .trait {
+    font-size: 10px; font-weight: 500;
+    padding: 3px 9px; border-radius: 20px;
+    border: 1px solid rgba(229,160,13,0.45);
+    color: #9a6c00;
+    background: rgba(229,160,13,0.08);
+    letter-spacing: 0.3px;
+  }
+
+  .back-bio {
+    font-size: 12.5px; color: #666;
+    line-height: 1.6; font-weight: 400;
+    max-width: 480px;
+    width: 100%;
+    margin: 12px auto 10px auto;
+    text-align: center;
+    padding: 0 16px;
+    box-sizing: border-box;
+  }
+
+  .back-footer {
+    display: flex; align-items: center; gap: 6px;
+    border-top: 1px solid #f0f0f0; padding-top: 14px;
+  }
+  .back-badge {
+    padding: 5px 14px;
+    border: 1.5px solid #e5a00d;
+    border-radius: 30px;
+    font-size: 10px; font-weight: 600;
+    color: #e5a00d; letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .back-location {
+    font-size: 11px; color: #bbb; letter-spacing: 0.5px;
+  }
+
+  .opps-row {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    justify-content: center;
+  }
+  .opp-chip {
+    font-size: 10.5px; font-weight: 500;
+    padding: 5px 12px; border-radius: 20px;
+    border: 1px solid #1a1a2e;
+    color: #1a1a2e;
+    background: transparent;
+    letter-spacing: 0.3px;
+  }
+  @media print {
+    body { background: white; padding: 0; margin: 0; }
+    .card-container { gap: 0; padding: 0; }
+    .card {
+      box-shadow: none;
+      margin: 0;
+      page-break-after: always;
+      break-after: page;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="card-container">
+
+  <!-- FRONT -->
+  <div class="card card-front">
+    <div class="front-left">
+      <div>
+        <div class="gold-bar"></div>
+        <div class="name">Mantan Dela</div>
+        <div class="title-line" style="margin-top:6px;">B.Sc. Applied Computer Technology</div>
+        <div class="subtitle">USIU-Africa · Student</div>
+      </div>
+      <div class="contact-info">
+        <div class="contact-row"><span class="ico">✉</span> mantandela50@gmail.com</div>
+        <div class="contact-row"><span class="ico">☎</span> +254 769 725 724</div>
+        <div class="contact-row"><span class="ico">◎</span> Nairobi, Kenya</div>
+        <div class="contact-row"><span class="ico">in</span> linkedin.com/in/mantan-dela</div>
+      </div>
+    </div>
+    <div class="front-right">
+      <div class="qr-wrapper">
+        <div class="qr-frame" id="qr-front"></div>
+        <div class="qr-caption">Scan to View CV</div>
+      </div>
+    </div>
+    <div class="accent-bar"></div>
+  </div>
+
+  <!-- BACK -->
+  <div class="card card-back">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+
+    <div class="back-left">
+      <div>
+        <div class="back-seeking">Seeking Opportunities In</div>
+        <div class="back-role">IT Project / Product Management &nbsp;|&nbsp; AI/ML Engineering</div>
+        <div style="font-size:9.5px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#c8a84b;margin-top:12px;margin-bottom:8px;">Core Skills</div>
+        <div class="traits-row">
+          <span class="trait">Organized</span>
+          <span class="trait">Detail-Oriented</span>
+          <span class="trait">Results-Driven</span>
+          <span class="trait">Collaborative</span>
+          <span class="trait">Strategic Thinking</span>
+          <span class="trait">JS · Python · ML</span>
+        </div>
+        <div class="back-bio">
+          Passionate about leading cross-functional teams, building user-centered products, and applying AI/ML to deliver impactful tech solutions on time and with measurable results.
+        </div>
+      </div>
+      <div class="back-footer" style="flex-direction:column; align-items:center; gap:8px; border-top: 1px solid #f0f0f0; padding-top: 10px; margin-top: 0; width:100%;">
+        <div style="font-size:9.5px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#c8a84b;">Open To</div>
+        <div class="opps-row">
+          <span class="opp-chip">Graduate Trainee Roles</span>
+          <span class="opp-chip">Internships</span>
+          <span class="opp-chip">Contract & Freelance</span>
+          <span class="opp-chip">Junior PM Roles</span>
+          <span class="opp-chip">Junior AI/ML Engineer</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  const cvUrl = 'https://drive.google.com/drive/folders/1ercyzGTXSMYE5x-Uy56IHZkoGIC2k1rO?usp=sharing';
+
+  new QRCode(document.getElementById('qr-front'), {
+    text: cvUrl,
+    width: 104, height: 104,
+    colorDark: '#1a1a2e',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+</script>
+</body>
+</html>
